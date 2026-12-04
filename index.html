@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一展照明 YI ZHAN LIGHTING｜建築與空間光學工坊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-role="guest" data-admin-edit="off">
+
+  <!-- 頂部細線建築導覽列 -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#exhibition" class="brand-lockup" aria-label="一展照明首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0.75" y="0.75" width="34.5" height="34.5" stroke="currentColor" stroke-width="1.2" />
+            <line x1="8" y1="9" x2="28" y2="9" stroke="currentColor" stroke-width="1.5" />
+            <path d="M18 9L10.5 28H25.5L18 9Z" fill="var(--lamp-beam-accent, #C79F5E)" fill-opacity="0.28" />
+            <line x1="18" y1="9" x2="18" y2="27" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 2" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-zh" data-edit-id="nav.brandZh">一展照明</span>
+          <span class="brand-en" data-edit-id="nav.brandEn">YI ZHAN LIGHTING</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主導覽">
+        <a href="#exhibition" class="nav-link" data-edit-id="nav.exhibition">光影展演</a>
+        <a href="#collection" class="nav-link" data-edit-id="nav.collection">燈具系列</a>
+        <a href="#craft" class="nav-link" data-edit-id="nav.craft">光學工藝</a>
+        <a href="#projects" class="nav-link" data-edit-id="nav.projects">案場實績</a>
+        <a href="#maintenance" class="nav-link nav-link--accent" data-edit-id="nav.maintenance">維護系統</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-kelvin-pill" title="目前展演空間色溫">
+          <span class="filament-dot" id="headerFilamentDot"></span>
+          <span class="mono-num" id="headerKelvinReadout">2700K</span>
+        </div>
+
+        <div class="role-badge" id="roleBadge" data-role-state="guest">
+          <span class="role-dot"></span>
+          <span id="roleBadgeLabel">訪客身分</span>
+        </div>
+
+        <button type="button" class="btn-outline-sm" id="authTriggerBtn">身分登入</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- SECTION 1: 建築光影展演與 DALI 實境調光台 -->
+    <section class="hero-section" id="exhibition">
+      <div class="hero-grid">
+        <div class="hero-editorial">
+          <div class="coord-strip">
+            <span class="mono-tag" data-edit-id="hero.coord">25°02'N 121°33'E · TAIPEI ATELIER</span>
+            <span class="rule-line"></span>
+            <span class="mono-tag" data-edit-id="hero.est">EST. 2008</span>
+          </div>
+
+          <h1 class="hero-title" data-edit-id="hero.title">
+            光有尺度，<br />影有留白。
+          </h1>
+
+          <p class="hero-lead" data-edit-id="hero.lead">
+            一展照明專注於建築級深防眩光學與空間配光工程。從高演色光譜校準、CNC 散熱結構加工，到竣工後的長期系統維護，讓每一道光都安靜地服從建築本身的材質與比例。
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#collection" class="btn-solid" data-edit-id="hero.ctaCatalog">瀏覽燈具規格書</a>
+            <a href="#maintenance" class="btn-ghost" data-edit-id="hero.ctaMaintenance">進入客戶維護系統</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-item">
+              <dt data-edit-id="hero.m1Label">演色指標</dt>
+              <dd class="mono-val" data-edit-id="hero.m1Val">Ra ≥ 97</dd>
+            </div>
+            <div class="metric-item">
+              <dt data-edit-id="hero.m2Label">眩光控制</dt>
+              <dd class="mono-val" data-edit-id="hero.m2Val">UGR &lt; 13</dd>
+            </div>
+            <div class="metric-item">
+              <dt data-edit-id="hero.m3Label">深度調光</dt>
+              <dd class="mono-val" data-edit-id="hero.m3Val">DALI 0.1%</dd>
+            </div>
+            <div class="metric-item">
+              <dt data-edit-id="hero.m4Label">完工案場</dt>
+              <dd class="mono-val" data-edit-id="hero.m4Val">420+ 件</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 右側實境建築光學模擬畫布 -->
+        <div class="hero-stage-wrap">
+          <div class="atelier-frame" id="atelierFrame">
+            <img src="assets/hero-atelier.jpg" alt="一展照明台北建築光影展間" class="atelier-photo" id="atelierPhoto" />
+            <!-- 物理模擬光束與色溫層 -->
+            <div class="light-beam-layer" id="lightBeamLayer" aria-hidden="true"></div>
+            <div class="light-ambient-layer" id="lightAmbientLayer" aria-hidden="true"></div>
+            <div class="light-vignette-layer" id="lightVignetteLayer" aria-hidden="true"></div>
+
+            <!-- 頂部光學即時讀數 -->
+            <div class="telemetry-bar">
+              <span class="telemetry-chip">
+                <span class="t-key" data-edit-id="stage.tCct">色溫 CCT</span>
+                <strong class="mono-num" id="stageCctVal">2700K</strong>
+              </span>
+              <span class="telemetry-chip">
+                <span class="t-key" data-edit-id="stage.tDim">輸出照度</span>
+                <strong class="mono-num" id="stageDimVal">88%</strong>
+              </span>
+              <span class="telemetry-chip">
+                <span class="t-key" data-edit-id="stage.tBeam">配光模式</span>
+                <strong class="mono-num" id="stageBeamVal">36° 漫射</strong>
+              </span>
+              <span class="telemetry-chip">
+                <span class="t-key" data-edit-id="stage.tFlux">估算光通量</span>
+                <strong class="mono-num" id="stageFluxVal">1,250 lm</strong>
+              </span>
+            </div>
+
+            <!-- 角落建築準線標記 -->
+            <span class="crop-mark crop-tl" aria-hidden="true"></span>
+            <span class="crop-mark crop-tr" aria-hidden="true"></span>
+            <span class="crop-mark crop-bl" aria-hidden="true"></span>
+            <span class="crop-mark crop-br" aria-hidden="true"></span>
+          </div>
+
+          <!-- 實境色溫與 DALI 調光控制台 -->
+          <div class="dimmer-console" aria-label="實境色溫與調光控制台">
+            <div class="console-header">
+              <span class="console-title" data-edit-id="console.title">DALI-2 實境光影試燈台</span>
+              <span class="console-hint" data-edit-id="console.hint">即時切換色溫、調光深度與配光角度</span>
+            </div>
+
+            <div class="console-controls">
+              <div class="kelvin-presets" role="group" aria-label="預設色溫">
+                <button type="button" class="k-btn is-active" data-kelvin="2700">
+                  <span class="k-swatch k-2700"></span>
+                  <span class="k-code">2700K</span>
+                  <span class="k-name" data-edit-id="console.k2700">居家暖光</span>
+                </button>
+                <button type="button" class="k-btn" data-kelvin="3000">
+                  <span class="k-swatch k-3000"></span>
+                  <span class="k-code">3000K</span>
+                  <span class="k-name" data-edit-id="console.k3000">商空溫白</span>
+                </button>
+                <button type="button" class="k-btn" data-kelvin="4000">
+                  <span class="k-swatch k-4000"></span>
+                  <span class="k-code">4000K</span>
+                  <span class="k-name" data-edit-id="console.k4000">自然日白</span>
+                </button>
+                <button type="button" class="k-btn" data-kelvin="5000">
+                  <span class="k-swatch k-5000"></span>
+                  <span class="k-code">5000K</span>
+                  <span class="k-name" data-edit-id="console.k5000">工坊晝光</span>
+                </button>
+              </div>
+
+              <div class="sliders-row">
+                <label class="slider-group">
+                  <span class="slider-meta">
+                    <span data-edit-id="console.dimLabel">亮度調光 DIMMER</span>
+                    <span class="mono-num" id="dimSliderReadout">88%</span>
+                  </span>
+                  <input type="range" id="dimSlider" min="15" max="100" value="88" />
+                </label>
+
+                <div class="beam-toggle-group" role="group" aria-label="配光角度切換">
+                  <span class="slider-meta" data-edit-id="console.beamLabel">光束配光 BEAM</span>
+                  <div class="beam-pills">
+                    <button type="button" class="beam-pill" data-beam="spot" data-edit-id="console.beamSpot">15° 聚光</button>
+                    <button type="button" class="beam-pill is-active" data-beam="flood" data-edit-id="console.beamFlood">36° 漫射</button>
+                    <button type="button" class="beam-pill" data-beam="wash" data-edit-id="console.beamWash">偏光洗牆</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 建築燈具目錄與配光曲線 -->
+    <section class="section-block section-collection" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index" data-edit-id="col.index">01 / LUMINAIRE SPECIFICATION</p>
+            <h2 class="section-title" data-edit-id="col.title">建築燈具系列與光學規格</h2>
+          </div>
+          <p class="section-desc" data-edit-id="col.desc">
+            每一款燈具皆經由一展台北光學實驗室實測 IES 配光曲線，並提供台灣現場 5 年核心驅動保固。點擊任一型號即可展開極座標配光圖與天花高度照度試算。
+          </p>
+        </div>
+
+        <div class="filter-bar" id="productFilterBar">
+          <button type="button" class="filter-tab is-active" data-category="all" data-edit-id="col.filterAll">全部系列</button>
+          <button type="button" class="filter-tab" data-category="pendant" data-edit-id="col.filterPendant">建築吊燈</button>
+          <button type="button" class="filter-tab" data-category="wallwash" data-edit-id="col.filterWallwash">線性洗牆</button>
+          <button type="button" class="filter-tab" data-category="track" data-edit-id="col.filterTrack">磁吸軌道</button>
+          <button type="button" class="filter-tab" data-category="downlight" data-edit-id="col.filterDownlight">建築嵌燈</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- 由 app.js 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 暗房光學工藝（明暗對比章節） -->
+    <section class="section-block section-darkroom" id="craft">
+      <div class="container">
+        <div class="craft-layout">
+          <div class="craft-visual">
+            <div class="craft-photo-frame">
+              <img src="assets/craft-workshop.jpg" alt="一展照明光學組裝與測試工坊" />
+              <div class="craft-caption">
+                <span class="mono-tag" data-edit-id="craft.figCode">FIG. 03 — OPTICAL BENCH</span>
+                <span data-edit-id="craft.figText">台北內湖光學組裝與老化工坊實景</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="craft-content">
+            <p class="section-index section-index--light" data-edit-id="craft.index">02 / OPTICAL ENGINEERING</p>
+            <h2 class="section-title section-title--light" data-edit-id="craft.title">
+              藏於天花板後的工藝，<br />決定空間十年的光質。
+            </h2>
+            <p class="craft-intro" data-edit-id="craft.intro">
+              建築照明的價值不在於燈體本身有多搶眼，而在於光線離開透鏡後的截光線是否乾淨、演色是否貼近自然日光，以及連續點亮三萬小時後色溫依然毫無飄移。
+            </p>
+
+            <div class="craft-pillars">
+              <article class="pillar-row">
+                <span class="pillar-num">01</span>
+                <div>
+                  <h3 data-edit-id="craft.p1Title">全光譜高演色晶片與三階色容差</h3>
+                  <p data-edit-id="craft.p1Desc">採用 SDCM &lt; 2 嚴格分檔篩選，確保同一條走廊連續二十盞洗牆燈呈現完全一致的暖度，無青綠或粉紅偏色。</p>
+                </div>
+              </article>
+              <article class="pillar-row">
+                <span class="pillar-num">02</span>
+                <div>
+                  <h3 data-edit-id="craft.p2Title">CNC 純鋁冷鍛散熱與深防眩光杯</h3>
+                  <p data-edit-id="craft.p2Desc">將 LED 接面溫度壓低至 62°C 以下，搭配真空黑化光學反射杯與微蜂巢濾網，有效阻隔 38° 以上直射眩光。</p>
+                </div>
+              </article>
+              <article class="pillar-row">
+                <span class="pillar-num">03</span>
+                <div>
+                  <h3 data-edit-id="craft.p3Title">台灣在地工程建檔與終身維護履歷</h3>
+                  <p data-edit-id="craft.p3Desc">每一件完工案場均建立燈具迴路與驅動器序號檔案，合作客戶可隨時透過「維護系統」回報故障，由原廠技師快速備料到場。</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 案場實績索引 -->
+    <section class="section-block section-projects" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index" data-edit-id="prj.index">03 / ARCHITECTURAL ARCHIVE</p>
+            <h2 class="section-title" data-edit-id="prj.title">精選建築光影實績</h2>
+          </div>
+          <p class="section-desc" data-edit-id="prj.desc">
+            與台灣各地建築師、室內設計事務所及藝文策展團隊合作，依據空間用途、材質反射率與日照條件量身配置照明計畫。
+          </p>
+        </div>
+
+        <div class="project-list" id="projectList">
+          <!-- 由 app.js 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 維護系統（依三種身分呈現嚴格權限控制） -->
+    <section class="section-block section-maintenance" id="maintenance">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index" data-edit-id="maint.index">04 / MAINTENANCE &amp; FIELD SERVICE</p>
+            <h2 class="section-title" data-edit-id="maint.title">一展照明維護系統</h2>
+          </div>
+          <p class="section-desc" data-edit-id="maint.desc">
+            專屬簽約與完工客戶之照明設備維修回報平台。線上填報故障現象與現場照片後，由台北／台中直屬光電技師團隊追蹤派工。
+          </p>
+        </div>
+
+        <!-- 服務流程指標列 -->
+        <div class="service-steps-strip">
+          <div class="s-step">
+            <span class="s-step-no">STEP 01</span>
+            <strong data-edit-id="maint.s1Title">客戶線上報修</strong>
+            <span data-edit-id="maint.s1Desc">填寫案場、燈具型號與異常現象</span>
+          </div>
+          <div class="s-step">
+            <span class="s-step-no">STEP 02</span>
+            <strong data-edit-id="maint.s2Title">技師判讀備料</strong>
+            <span data-edit-id="maint.s2Desc">依竣工檔案核對驅動器與光學料件</span>
+          </div>
+          <div class="s-step">
+            <span class="s-step-no">STEP 03</span>
+            <strong data-edit-id="maint.s3Title">到府檢測修復</strong>
+            <span data-edit-id="maint.s3Desc">依約定時段現場量測照度與更換</span>
+          </div>
+          <div class="s-step">
+            <span class="s-step-no">STEP 04</span>
+            <strong data-edit-id="maint.s4Title">完工履歷結案</strong>
+            <span data-edit-id="maint.s4Desc">同步更新案場維護紀錄與保固資訊</span>
+          </div>
+        </div>
+
+        <!-- 依角色切換的維護系統核心區域 -->
+        <div id="maintenanceRoleContainer">
+          <!-- 由 app.js 依據 guest / client / admin 嚴格渲染 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 建築頁尾 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-logo" data-edit-id="footer.brandName">一展照明股份有限公司</p>
+          <p class="footer-sub" data-edit-id="footer.brandEn">YI ZHAN ARCHITECTURAL LIGHTING CO., LTD.</p>
+          <p class="footer-tagline" data-edit-id="footer.tagline">
+            以建築尺度思考每一瓦光能，陪伴空間走過日夜與歲月。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-edit-id="footer.col1Title">台北光學展間（預約制）</h4>
+          <p data-edit-id="footer.col1Line1">台北市內湖區瑞光路 358 巷 32 號 3 樓</p>
+          <p data-edit-id="footer.col1Line2">週一至週五 09:30 – 18:00</p>
+          <p class="mono-num" data-edit-id="footer.col1Phone">TEL 02-2708-4190</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-edit-id="footer.col2Title">台中配光工坊</h4>
+          <p data-edit-id="footer.col2Line1">台中市西屯區市政北二路 238 號 5 樓之 2</p>
+          <p data-edit-id="footer.col2Line2">週一至週五 10:00 – 17:30</p>
+          <p class="mono-num" data-edit-id="footer.col2Email">service@yizhan-lighting.tw</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-edit-id="footer.col3Title">維護專線與服務</h4>
+          <p data-edit-id="footer.col3Line1">商業空間緊急報修 24 小時內回覆</p>
+          <p data-edit-id="footer.col3Line2">全系列 DALI-2 驅動五年原廠保固</p>
+          <p class="mono-num" data-edit-id="footer.col3Tax">統編 2894-5107</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-edit-id="footer.copyright">© 2026 一展照明 YI ZHAN LIGHTING. All Rights Reserved.</span>
+        <span data-edit-id="footer.note">本網站內建三層身分權限、管理員即時文案編輯與客戶維護回報系統</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 燈具配光曲線規格書 Modal -->
+  <div class="modal-backdrop" id="specModal" hidden aria-modal="true" role="dialog" aria-labelledby="specModalTitle">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-header">
+        <div>
+          <span class="mono-tag" id="specModalCode">YZ-P01</span>
+          <h3 id="specModalTitle">燈具規格書</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="specModal" aria-label="關閉規格書">✕</button>
+      </div>
+      <div class="modal-body" id="specModalBody">
+        <!-- 動態渲染配光極座標圖與照度計算器 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 身分登入與註冊 Modal -->
+  <div class="modal-backdrop" id="authModal" hidden aria-modal="true" role="dialog" aria-labelledby="authModalTitle">
+    <div class="modal-panel modal-panel--auth">
+      <div class="modal-header">
+        <div>
+          <span class="mono-tag">ACCESS CONTROL</span>
+          <h3 id="authModalTitle">一展照明身分驗證</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="authModal" aria-label="關閉視窗">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 目前登入狀態卡（已登入時顯示） -->
+        <div id="authCurrentSessionBox" class="session-active-box" hidden>
+          <div class="session-info">
+            <span class="mono-tag" id="sessionRoleTag">CURRENT ROLE</span>
+            <strong id="sessionUserDisplay"></strong>
+            <p id="sessionOrgDisplay"></p>
+          </div>
+          <button type="button" class="btn-outline-sm" id="logoutToGuestBtn">登出並切換為訪客身分</button>
+        </div>
+
+        <div class="auth-tabs" id="authTabs">
+          <button type="button" class="auth-tab is-active" data-auth-tab="login">帳號登入</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">新客戶註冊</button>
+        </div>
+
+        <!-- 登入表單 -->
+        <form id="loginForm" class="auth-form" autocomplete="off">
+          <div class="form-field">
+            <label for="loginUsername">帳號</label>
+            <input type="text" id="loginUsername" required placeholder="請輸入帳號（例如 client 或 admin）" />
+          </div>
+          <div class="form-field">
+            <label for="loginPassword">密碼</label>
+            <input type="password" id="loginPassword" required placeholder="請輸入密碼" />
+          </div>
+          <p class="form-error" id="loginError" hidden></p>
+          <button type="submit" class="btn-solid btn-full">確認登入</button>
+
+          <div class="demo-accounts-box">
+            <p class="demo-title">測試用範例身分（點擊即可快速帶入並登入）</p>
+            <div class="demo-grid">
+              <button type="button" class="demo-chip" data-quick-login="admin">
+                <span class="demo-role">管理員身分</span>
+                <strong>admin / admin123</strong>
+                <small>可修改全站任何文字＋管理維護工單</small>
+              </button>
+              <button type="button" class="demo-chip" data-quick-login="client">
+                <span class="demo-role">客戶身分</span>
+                <strong>client / client123</strong>
+                <small>澄光室內設計・專屬使用維護回報表單</small>
+              </button>
+              <button type="button" class="demo-chip" data-quick-login="guest">
+                <span class="demo-role">未登入訪客</span>
+                <strong>公開瀏覽模式</strong>
+                <small>瀏覽官網與試燈台，不可報修與編輯</small>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- 新客戶註冊表單 -->
+        <form id="registerForm" class="auth-form" hidden autocomplete="off">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="regUsername">設定登入帳號 *</label>
+              <input type="text" id="regUsername" required placeholder="英數字，例如 studio01" />
+            </div>
+            <div class="form-field">
+              <label for="regPassword">設定密碼 *</label>
+              <input type="password" id="regPassword" required minlength="4" placeholder="至少 4 碼" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="regName">聯絡人姓名 *</label>
+              <input type="text" id="regName" required placeholder="例如：王建明" />
+            </div>
+            <div class="form-field">
+              <label for="regPhone">聯絡電話 *</label>
+              <input type="tel" id="regPhone" required placeholder="09XX-XXX-XXX" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="regOrg">公司／事務所或案場名稱 *</label>
+            <input type="text" id="regOrg" required placeholder="例如：禾木建築室內設計" />
+          </div>
+          <div class="form-field">
+            <label for="regAddress">預設案場地址</label>
+            <input type="text" id="regAddress" placeholder="選填，報修時會自動帶入" />
+          </div>
+          <p class="form-error" id="registerError" hidden></p>
+          <button type="submit" class="btn-solid btn-full">註冊為客戶身分並登入</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 管理員已修改文案檢視 Modal -->
+  <div class="modal-backdrop" id="cmsHistoryModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-panel modal-panel--wide">
+      <div class="modal-header">
+        <div>
+          <span class="mono-tag">ADMIN CMS LOG</span>
+          <h3>已自訂網站文字清單</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="cmsHistoryModal" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body" id="cmsHistoryBody"></div>
+    </div>
+  </div>
+
+  <!-- 管理員專屬底部浮動編輯工作列（僅管理員身分顯示，自身不受文字編輯攔截） -->
+  <aside class="admin-studio-bar" id="adminStudioBar" data-admin-ui="true" hidden>
+    <div class="admin-bar-left">
+      <span class="admin-pill">ADMIN CMS</span>
+      <label class="edit-mode-switch">
+        <input type="checkbox" id="adminEditToggle" checked />
+        <span class="switch-track"></span>
+        <span class="switch-label" id="adminEditStatusText">全站文字編輯：開啟（直接點擊頁面上任意文字即可修改）</span>
+      </label>
+    </div>
+    <div class="admin-bar-right">
+      <span class="cms-count" id="cmsModifiedCount">已修改 0 處</span>
+      <button type="button" class="admin-bar-btn" id="openCmsLogBtn">檢視修改</button>
+      <button type="button" class="admin-bar-btn" id="exportCmsBtn">匯出文案</button>
+      <button type="button" class="admin-bar-btn admin-bar-btn--danger" id="resetCmsBtn">還原全部預設</button>
+    </div>
+  </aside>
+
+  <!-- 輕量系統通知 Toast -->
+  <div class="toast-stack" id="toastStack" data-admin-ui="true" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
